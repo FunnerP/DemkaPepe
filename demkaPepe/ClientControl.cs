@@ -51,6 +51,9 @@ namespace demkaPepe
                 {
                     db.Clients.Remove(clientFind);
                     db.SaveChanges();
+                    db.Clients.Update(client);
+                    List<Client> list = db.Clients.ToList();
+                    clientForm.UpdateForm(list);
                 }
             }
         }

@@ -28,33 +28,34 @@ namespace demkaPepe
 
         private void button1_Click(object sender, EventArgs e)
         {
-            client.FirstName = textBox1.Text;
-            client.LastName = textBox2.Text;
-            client.Patronymic = textBox3.Text;
-            client.Birthday = DateOnly.FromDateTime(dateTimePicker1.Value);
-            client.Email = textBox4.Text;
-            client.Phone = maskedTextBox1.Text;
-            client.RegistrationDate = DateTime.Now;
-            if (comboBox1.Text == "Мужской")
-            {
-                client.GenderCode = "1";
-            }
-            else client.GenderCode = "0";
-            if (FilePath != "")
-            {
-                FileInfo file = new FileInfo(FilePath);
-                file.CopyTo(Environment.CurrentDirectory +
-                    @"\images\clients\" + FileName, true);
-                client.PhotoPath = FileName;
-            }
             using (DemkaPepeContext db = new DemkaPepeContext())
             {
+                client.FirstName = textBox1.Text;
+                client.LastName = textBox2.Text;
+                client.Patronymic = textBox3.Text;
+                client.Birthday = DateOnly.FromDateTime(dateTimePicker1.Value);
+                client.Email = textBox4.Text;
+                client.Phone = maskedTextBox1.Text;
+                client.RegistrationDate = DateTime.Now;
+                if (comboBox1.Text == "Мужской")
+                {
+                    client.GenderCode = "1";
+                }
+                else client.GenderCode = "0";
+                if (FilePath != "")
+                {
+                    FileInfo file = new FileInfo(FilePath);
+                    file.CopyTo(Environment.CurrentDirectory +
+                        @"\images\clients\" + FileName, true);
+                    client.PhotoPath = FileName;
+                }
                 db.Clients.Add(client);
                 db.SaveChanges();
                 clientForm.UpdateForm(db.Clients.ToList());
+                List<Client> list = db.Clients.ToList();
+                clientForm.UpdateForm(list);
                 this.Close();
             }
-
         }
 
         private void button2_Click(object sender, EventArgs e)
